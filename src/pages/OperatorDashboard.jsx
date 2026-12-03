@@ -11,11 +11,12 @@ import { useAppStore } from '../store/AppStore';
 import { CARBON_ASSUMPTIONS_SUMMARY, carbonSaved } from '../config/carbon';
 import { DAY_MS, LINE_COLORS, formatShortDate, getReferenceNow, isRiderLapsed } from '../utils/metro';
 import { OperatorCharts } from '../components/operator/OperatorCharts';
+import { CampaignBuilderPanel } from '../components/operator/CampaignBuilderPanel';
 
 const OPERATOR_FILTERS = ['All lines', 'Maha-Metro', 'PITCMRL'];
 
 export default function OperatorDashboard() {
-  const { state, resetStore } = useAppStore();
+  const { state, launchCampaign, resetStore } = useAppStore();
   const [operatorFilter, setOperatorFilter] = useState('All lines');
   const [showAssumptions, setShowAssumptions] = useState(false);
 
@@ -417,6 +418,16 @@ export default function OperatorDashboard() {
         lineRidership={lineRidership}
         pinkPeakDirection={pinkPeakDirection}
         operatorFilter={operatorFilter}
+      />
+
+      {/* Campaign Builder & Live Performance */}
+      <CampaignBuilderPanel
+        stations={state.stations}
+        campaigns={state.campaigns}
+        offers={state.offers}
+        redemptions={state.redemptions}
+        operatorFilter={operatorFilter}
+        onLaunchCampaign={launchCampaign}
       />
 
       {/* Bottom Analytics Row: Pink Adoption + Underperforming Stations + Lapsed Riders */}
