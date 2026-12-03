@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import puneMetroLogo from '../assets/pune-metro-logo.png';
 
 const navItems = [
   { to: '/app', label: 'Commuter App', badge: 'Mobile' },
@@ -12,12 +13,12 @@ export default function Layout({ children }) {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1" aria-hidden="true">
-              <span className="w-2.5 h-6 rounded-full bg-metro-purple" />
-              <span className="w-2.5 h-6 rounded-full bg-metro-aqua" />
-              <span className="w-2.5 h-6 rounded-full bg-metro-pink" />
-            </div>
+          <div className="flex items-center gap-2.5">
+            <img
+              src={puneMetroLogo}
+              alt="Pune Metro logo"
+              className="w-9 h-9 rounded-full object-contain border border-slate-200 bg-white shrink-0"
+            />
             <div>
               <span className="font-bold text-slate-900 tracking-tight text-sm sm:text-base">
                 Metro Mitra
