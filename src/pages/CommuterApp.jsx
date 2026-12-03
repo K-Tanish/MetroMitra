@@ -10,18 +10,20 @@ import {
 } from '../utils/metro';
 import { HomeTab, TripsTab } from '../components/commuter/HomeAndTripsTabs';
 import { CarbonTab, RewardsTab } from '../components/commuter/CarbonAndRewardsTabs';
+import { BookTicketTab } from '../components/commuter/BookTicketTab';
 import YearWrapModal from '../components/commuter/YearWrapModal';
 
 const TABS = [
   { id: 'home', label: 'Home' },
+  { id: 'book', label: 'Book' },
   { id: 'trips', label: 'Trips' },
   { id: 'carbon', label: 'Carbon' },
   { id: 'rewards', label: 'Rewards' },
-  { id: 'community', label: 'Community', disabled: true },
+  { id: 'community', label: 'Chat', disabled: true },
 ];
 
 export default function CommuterApp() {
-  const { state, setSelectedRiderId, redeemOffer } = useAppStore();
+  const { state, setSelectedRiderId, redeemOffer, bookTicket } = useAppStore();
   const [activeTab, setActiveTab] = useState('home');
   const [showWrap, setShowWrap] = useState(false);
   const [lastFeedback, setLastFeedback] = useState(null);
@@ -131,7 +133,7 @@ export default function CommuterApp() {
                 <span className="w-1.5 h-4 rounded-full bg-metro-aqua" />
                 <span className="w-1.5 h-4 rounded-full bg-metro-pink" />
               </div>
-              <h1 className="text-sm font-bold tracking-tight">Pune Metro Wallet</h1>
+              <h1 className="text-sm font-bold tracking-tight">Metro Mitra</h1>
             </div>
             <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
               Demo Switcher
@@ -171,10 +173,21 @@ export default function CommuterApp() {
               hasPinkTrip={hasPinkTrip}
               matchingOffersCount={eligibleOffers.length}
               onOpenWrap={() => setShowWrap(true)}
+              onGoBook={() => setActiveTab('book')}
               onGoRewards={() => setActiveTab('rewards')}
               onGoTrips={() => setActiveTab('trips')}
               recentTrips={riderTrips}
               stationsById={stationsById}
+            />
+          )}
+
+          {activeTab === 'book' && (
+            <BookTicketTab
+              rider={rider}
+              stations={state.stations}
+              stationsById={stationsById}
+              bookedTickets={state.bookedTickets || []}
+              onBookTicket={bookTicket}
             />
           )}
 
@@ -218,7 +231,7 @@ export default function CommuterApp() {
         {/* Bottom Tab Bar */}
         <nav
           aria-label="Commuter app navigation"
-          className="bg-white border-t border-slate-200 px-1.5 py-2 grid grid-cols-5 gap-1 shrink-0"
+          className="bg-white border-t border-slate-200 px-1 py-2 grid grid-cols-6 gap-0.5 shrink-0"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -229,9 +242,9 @@ export default function CommuterApp() {
                   type="button"
                   disabled
                   title="Coming soon: Line-wise rooms for verified riders and an AI issue feed for operators."
-                  className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-medium text-slate-400 opacity-60 cursor-not-allowed"
+                  className="flex flex-col items-center justify-center py-1 rounded-xl text-[9px] font-medium text-slate-400 opacity-60 cursor-not-allowed"
                 >
-                  <span className="text-xs leading-none mb-0.5">🔒</span>
+                  <span className="text-[10px] leading-none mb-0.5">🔒</span>
                   <span>{tab.label}</span>
                   <span className="text-[8px] leading-none text-slate-400">Soon</span>
                 </button>

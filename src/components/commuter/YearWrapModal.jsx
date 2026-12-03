@@ -88,7 +88,7 @@ export default function YearWrapModal({
     {
       id: 'trips',
       bg: '#6D3FA3',
-      eyebrow: '2026 Pune Metro Wrap',
+      eyebrow: '2026 Metro Mitra Wrap',
       headline: `${stats.totalTrips} Metro Trips`,
       sub: `Across ${stats.activeDays} active days (${stats.totalKm} km ridden)`,
       detail: `${rider.name} · ${rider.persona}`,
@@ -130,7 +130,7 @@ export default function YearWrapModal({
       bg: stats.isCompletionist ? '#312E81' : '#334155',
       eyebrow: stats.isCompletionist ? 'Achievement Unlocked' : 'Network Explorer',
       headline: stats.isCompletionist
-        ? 'Pune Metro Completionist!'
+        ? 'Metro Mitra Completionist!'
         : `${stats.linesUsed.length} of 3 Lines Ridden`,
       sub: stats.isCompletionist
         ? 'You rode Purple, Aqua, and the new Pink Line in 2026.'

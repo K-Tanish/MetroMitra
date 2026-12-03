@@ -20,10 +20,10 @@ export default function Layout({ children }) {
             </div>
             <div>
               <span className="font-bold text-slate-900 tracking-tight text-sm sm:text-base">
-                Pune Metro Rewards
+                Metro Mitra
               </span>
               <span className="hidden md:inline-block ml-2 text-xs text-slate-500">
-                Purple · Aqua · Pink
+                Pune Metro · Purple · Aqua · Pink
               </span>
             </div>
           </div>

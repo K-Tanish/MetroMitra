@@ -12,6 +12,7 @@ function buildInitialState() {
     offers: seedData.offers || [],
     redemptions: seedData.redemptions || [],
     campaigns: seedData.campaigns || [],
+    bookedTickets: [],
     selectedRiderId: seedData.riders?.[0]?.id || null,
   };
 }
@@ -204,6 +205,61 @@ export function AppStoreProvider({ children }) {
     return offer;
   };
 
+  const bookTicket = (riderId, plan) => {
+    const nowIso = new Date().toISOString();
+    const hour = new Date().getHours();
+    const peak = (hour >= 8 && hour <= 11) || (hour >= 17 && hour <= 20);
+    const primaryLine = plan.fromStation.line;
+    const primaryOperator = plan.fromStation.operator;
+
+    let direction = 'outbound';
+    if (primaryLine === 'Pink') {
+      direction =
+        plan.toStation.order < plan.fromStation.order
+          ? 'towards-hinjewadi'
+          : 'away-from-hinjewadi';
+    }
+
+    const ticketCode = `MM-TKT-${Math.floor(100000 + Math.random() * 900000)}`;
+    const ticket = {
+      id: `tkt-${Date.now()}`,
+      riderId,
+      fromId: plan.fromStation.id,
+      toId: plan.toStation.id,
+      fromName: plan.fromStation.name,
+      toName: plan.toStation.name,
+      fareInr: plan.fareInr,
+      distanceKm: plan.distanceKm,
+      pointsEarned: plan.pointsEarned,
+      ticketCode,
+      timestamp: nowIso,
+    };
+
+    const newTrip = {
+      id: `trip-live-${Date.now()}`,
+      riderId,
+      from: plan.fromStation.id,
+      to: plan.toStation.id,
+      line: primaryLine,
+      operator: primaryOperator,
+      distanceKm: plan.distanceKm,
+      timestamp: nowIso,
+      peak,
+      direction,
+    };
+
+    setState((prev) => ({
+      ...prev,
+      bookedTickets: [ticket, ...(prev.bookedTickets || [])],
+      trips: [newTrip, ...prev.trips],
+      riders: prev.riders.map((r) =>
+        r.id === riderId ? { ...r, points: r.points + plan.pointsEarned } : r
+      ),
+    }));
+
+    return ticket;
+  };
+
   const resetStore = () => {
     localStorage.removeItem(STORAGE_KEY);
     setState(buildInitialState());
@@ -218,6 +274,7 @@ export function AppStoreProvider({ children }) {
         redeemOffer,
         launchCampaign,
         addBrandOffer,
+        bookTicket,
         resetStore,
       }}
     >

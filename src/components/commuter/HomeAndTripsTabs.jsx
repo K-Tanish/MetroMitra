@@ -9,6 +9,7 @@ export function HomeTab({
   hasPinkTrip,
   matchingOffersCount,
   onOpenWrap,
+  onGoBook,
   onGoRewards,
   onGoTrips,
   recentTrips,
@@ -85,6 +86,31 @@ export function HomeTab({
         </button>
       </div>
 
+      {/* Quick Book Ticket CTA */}
+      <button
+        type="button"
+        onClick={onGoBook}
+        className="w-full rounded-2xl bg-white border border-sky-200 hover:border-sky-400 p-3.5 shadow-sm flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+      >
+        <div>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">
+            QR Ticket Booking
+          </span>
+          <h3 className="text-sm font-bold text-slate-900 mt-1">
+            Plan Your Journey &amp; Book Tickets
+          </h3>
+          <p className="text-[11px] text-slate-500">
+            Check route, fare, landmarks &amp; earn loyalty points
+          </p>
+        </div>
+        <span
+          className="px-3 py-1.5 rounded-xl text-xs font-bold text-white shrink-0"
+          style={{ backgroundColor: '#C2599B' }}
+        >
+          Book
+        </span>
+      </button>
+
       {/* Year Wrap Card */}
       <button
         type="button"
@@ -99,7 +125,7 @@ export function HomeTab({
             <span className="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded-full">
               2026 Story Recap
             </span>
-            <h3 className="text-base font-bold mt-1.5">Open Your Pune Metro Wrap</h3>
+            <h3 className="text-base font-bold mt-1.5">Open Your Metro Mitra Wrap</h3>
             <p className="text-xs text-white/90 mt-0.5">
               6 cards · favourite station, rank &amp; completionist badge
             </p>

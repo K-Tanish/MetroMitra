@@ -1,4 +1,4 @@
-# Pune Metro Rewards Platform: SPEC
+# Metro Mitra (Pune Metro Rewards Platform): SPEC
 
 Stack: Vite + React + Tailwind + Recharts + React Router. No backend, no database, no auth.
 State: one React context (AppStore) persisted to localStorage. Seed data from src/data/seed.json.
