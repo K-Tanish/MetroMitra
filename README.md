@@ -2,6 +2,11 @@
 
 A ridership growth, loyalty, carbon-tracking, and QR ticket booking prototype for the Pune Metro network across the Purple, Aqua, and Pink (Line 3) corridors.
 
+**Live App (Google Cloud Run):** https://metro-mitra-179387619998.us-central1.run.app/  
+- Commuter App: https://metro-mitra-179387619998.us-central1.run.app/app  
+- Operator Dashboard: https://metro-mitra-179387619998.us-central1.run.app/operator  
+- Brand Portal: https://metro-mitra-179387619998.us-central1.run.app/brand
+
 Metro Mitra connects two metro operators (**Maha-Metro** for Purple and Aqua lines, and **PITCMRL** for Pink Line) with commuters and local station-area merchants through a single shared client-side state.
 
 ## Surfaces and Routes
@@ -102,6 +107,8 @@ Emission factors (g CO2 per passenger-km) and calculation helpers live in `src/c
 ## Deployment
 
 ### Google Cloud Run
+
+Live service URL: https://metro-mitra-179387619998.us-central1.run.app/
 
 The repository includes `Dockerfile`, `nginx.conf`, and `.dockerignore` configured for Cloud Run (listening on port `8080` with SPA fallback routing):
 
